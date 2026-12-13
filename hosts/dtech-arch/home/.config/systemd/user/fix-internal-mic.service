@@ -1,0 +1,14 @@
+[Unit]
+Description=Enable internal microphone capture
+After=pipewire.service wireplumber.service pipewire-pulse.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/amixer -c 2 sset Capture cap 70%%
+ExecStart=/usr/bin/amixer -c 2 sset "Internal Mic" cap
+ExecStart=/usr/bin/amixer -c 2 sset "Internal Mic Boost" 1
+ExecStart=/usr/bin/pactl set-source-mute alsa_input.pci-0000_65_00.6.analog-stereo 0
+ExecStart=/usr/bin/pactl set-source-volume alsa_input.pci-0000_65_00.6.analog-stereo 100%%
+
+[Install]
+WantedBy=default.target

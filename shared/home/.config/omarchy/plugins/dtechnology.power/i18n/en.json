@@ -1,0 +1,8 @@
+{
+  "gpu.header": "DEDICATED GPU",
+  "gpu.on": "On, %1",
+  "gpu.off": "Off, integrated only",
+  "gpu.awake": "awake",
+  "gpu.asleep": "asleep",
+  "gpu.rebootNote": "Switching asks to confirm, then reboots"
+}

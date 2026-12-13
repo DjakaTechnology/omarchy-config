@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "dtechnology.memory",
+  "name": "Memory",
+  "version": "1.0.0",
+  "author": "dtechnology",
+  "description": "RAM usage in the bar",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Memory", "description": "RAM usage in the bar", "category": "System", "allowMultiple": false, "defaultSection": "right" }
+}

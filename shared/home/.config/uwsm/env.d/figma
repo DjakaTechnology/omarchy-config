@@ -1,0 +1,4 @@
+# Figma AppImage defaults to XWayland, where Omarchy's __GLX_VENDOR_LIBRARY_NAME=nvidia
+# renders it on the dGPU and copies every frame to the iGPU-driven panel, and touchpad
+# pinch gestures never arrive. Native Wayland fixes both.
+export FIGMA_USE_WAYLAND=1

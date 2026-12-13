@@ -1,0 +1,4 @@
+# Radeon 890M workaround: Aquamarine's DCC modifiers and atomic KMS fail on this panel.
+# Must be set before Hyprland starts; the Lua config is loaded too late for backend setup.
+export AQ_NO_MODIFIERS=1
+export AQ_NO_ATOMIC=1
