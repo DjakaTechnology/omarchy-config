@@ -125,6 +125,26 @@ ASUS laptop, AMD Radeon 890M (Strix) iGPU + NVIDIA RTX 4060 Max-Q, built-in
 - `/etc/limine-entry-tool.d/rtc-alarm.conf`: `rtc_cmos.use_acpi_alarm=1`.
 - `/etc/modprobe.d/disable-usb-autosuspend.conf`: USB autosuspend off.
 
+### `hosts/dtech-pc/`
+
+Desktop (no lid), AMD Radeon RX 9070 (Navi 48), Ryzen onboard audio. Check
+`lspci` still shows that GPU before applying. Uses the Sumi theme: don't apply
+the `shared/` themes here.
+
+- `hypr/hyprland.lua`: idle inhibit while Minecraft Dungeons, Palworld and
+  Minecraft Bedrock (GDK) are focused, so the screensaver doesn't start mid-game.
+- `hypr/monitors.lua`: scale 1.6 for every monitor.
+- `omarchy/shell.json`: this PC's own bar: opaque background, weather before
+  the world clocks, Tokyo added, Tailscale widget, stock `omarchy.power`, and
+  pinned dock apps. Replaces the shared file entirely, so port shared bar
+  changes here by hand.
+- `omarchy/shell.toml`: base font size 12.
+- `foot/foot.ini`: `workers=0` (foot renders on its main thread).
+- `xdg-desktop-portal/hyprland-portals.conf`: GTK file chooser (Nautilus's)
+  instead of Folio's. Takes effect after `systemctl --user restart xdg-desktop-portal`.
+- `/etc/modprobe.d/disable-usb-autosuspend.conf` exists on this PC too, but
+  Omarchy's own `omarchy-usb-autosuspend.conf` sets the same option, so it isn't kept.
+
 ## Not here, on purpose
 
 - Omarchy's own audio popup and volume keys are used as-is. They already set
