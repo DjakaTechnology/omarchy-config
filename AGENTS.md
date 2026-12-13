@@ -71,7 +71,9 @@ Never reboot or log the user out yourself; say what needs it.
   Super+Shift+R, Nautilus as the file manager (install `nautilus` if missing).
 - `hypr/input.lua`: touchpad natural scrolling.
 - `omarchy/shell.json`: bar layout (glassy, top, world clocks, RAM widget,
-  `dtechnology.power` in place of `omarchy.power`), dock hidden, idle times.
+  `dtechnology.power` in place of `omarchy.power`, `dtechnology.menu` in place
+  of `omarchy.menu`), dock hidden, idle times. The clones must be installed
+  before this file, or the bar shows nothing in their place.
 - `omarchy/shell.toml`: base font size 14.
 - `omarchy/plugins/dtechnology.memory`: RAM usage bar widget; click opens btop.
 - `omarchy/plugins/dtechnology.power`: clone of the stock `omarchy.power` popup
@@ -81,6 +83,17 @@ Never reboot or log the user out yourself; say what needs it.
   turn it off. It is a clone: when Omarchy updates `omarchy.power`
   (`/usr/share/omarchy/shell/plugins/panels/power`), port the upstream changes
   into it, keeping the GPU section.
+- `omarchy/plugins/dtechnology.menu`: clone of the stock `omarchy.menu`
+  (Super+Space launcher). Its search line is a normal text box
+  (`SearchField.qml`): visible caret, Left/Right/Home/End, Shift and mouse
+  selection, Ctrl+A/C/X/V/Z. Stock Omarchy makes it append-only. Right still
+  opens the selected row and Delete still uninstalls the selected app, but only
+  when the caret is at the end with nothing selected; Ctrl+U clears. All edits
+  are in `SearchField.qml` and the `keyCatcher` key handler and `filterInput`
+  in `Menu.qml`. When Omarchy updates `omarchy.menu`
+  (`/usr/share/omarchy/shell/plugins/menu`), re-clone it
+  (`omarchy plugin clone omarchy.menu`) and re-apply those edits, or port the
+  upstream diff into the clone.
 - `omarchy/themes/slate`, `omarchy/themes/winter-dawn`: custom themes. The
   laptop uses Winter Dawn.
 - `uwsm/env.d/figma`: the Figma AppImage runs on native Wayland.
