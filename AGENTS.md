@@ -120,6 +120,14 @@ ASUS laptop, AMD Radeon 890M (Strix) iGPU + NVIDIA RTX 4060 Max-Q, built-in
 - `uwsm/env-hyprland`: `AQ_NO_MODIFIERS=1`, `AQ_NO_ATOMIC=1`. Aquamarine's DCC
   modifiers and atomic KMS fail on this panel. Must be set before Hyprland
   starts, so it can't live in the Lua config.
+- `wireplumber/wireplumber.conf.d/alsa-soft-mixer.conf` +
+  `systemd/user/speaker-master-level.service`: PipeWire uses software volume,
+  so nothing manages the codec's ALSA `Master` any more. It was stuck at 64%
+  (−23 dB) under every volume level, which made the speakers useless below
+  40–50%. The service sets `Master` to 100% (0 dB) at login. Verify:
+  `amixer -c Generic_1 get Master` shows `[0.00dB]`, and
+  `pactl get-sink-volume easyeffects_sink` is 100% (EasyEffects' input sink
+  must stay at unity; the speaker sink is the volume control).
 - `systemd/user/fix-internal-mic.service`: unmutes and boosts the internal mic
   (ALSA card 2, source `alsa_input.pci-0000_65_00.6.analog-stereo`).
 - `/etc/limine-entry-tool.d/amd-gpu-memory.conf`: `ttm.pages_limit`, the RAM the

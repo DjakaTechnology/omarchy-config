@@ -1,0 +1,12 @@
+[Unit]
+Description=Keep the speaker codec's hardware Master at 0 dB
+# WirePlumber's soft mixer (alsa-soft-mixer.conf) leaves ALSA Master alone, so
+# a lowered Master stays as a fixed cut under every volume level.
+After=pipewire.service wireplumber.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/amixer -c Generic_1 sset Master 100%% unmute
+
+[Install]
+WantedBy=default.target
