@@ -70,10 +70,12 @@ Never reboot or log the user out yourself; say what needs it.
 - `hypr/bindings.lua`: screenshot on Super+Shift+S, screen recording on
   Super+Shift+R, Nautilus as the file manager (install `nautilus` if missing).
 - `hypr/input.lua`: touchpad natural scrolling.
-- `omarchy/shell.json`: bar layout (glassy, top, world clocks, RAM widget,
-  `dtechnology.power` in place of `omarchy.power`, `dtechnology.menu` in place
-  of `omarchy.menu`), dock hidden, idle times. The clones must be installed
-  before this file, or the bar shows nothing in their place.
+- `omarchy/shell.json`: bar layout (glassy, top, world clocks including Tokyo,
+  Tailscale widget, RAM widget, `dtechnology.power` in place of `omarchy.power`,
+  `dtechnology.menu` in place of `omarchy.menu`), dock hidden, idle times. The
+  clones must be installed before this file, or the bar shows nothing in their
+  place. The Tailscale widget needs Tailscale: `omarchy install service tailscale`
+  if `command -v tailscale` finds nothing.
 - `omarchy/shell.toml`: base font size 14.
 - `omarchy/plugins/dtechnology.memory`: RAM usage bar widget; click opens btop.
 - `omarchy/plugins/dtechnology.power`: clone of the stock `omarchy.power` popup
@@ -135,9 +137,8 @@ the `shared/` themes here.
   Minecraft Bedrock (GDK) are focused, so the screensaver doesn't start mid-game.
 - `hypr/monitors.lua`: scale 1.6 for every monitor.
 - `omarchy/shell.json`: this PC's own bar: opaque background, weather before
-  the world clocks, Tokyo added, Tailscale widget, stock `omarchy.power`, and
-  pinned dock apps. Replaces the shared file entirely, so port shared bar
-  changes here by hand.
+  the world clocks, stock `omarchy.power`, and pinned dock apps. Replaces the
+  shared file entirely, so port shared bar changes here by hand.
 - `omarchy/shell.toml`: base font size 12.
 - `foot/foot.ini`: `workers=0` (foot renders on its main thread).
 - `xdg-desktop-portal/hyprland-portals.conf`: GTK file chooser (Nautilus's)

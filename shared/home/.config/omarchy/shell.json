@@ -37,6 +37,10 @@
             {
               "name": "Dubai",
               "zone": "Asia/Dubai"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
             }
           ],
           "id": "omarchy.elsewhen"
@@ -62,6 +66,9 @@
         },
         {
           "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.tailscale"
         },
         {
           "id": "omarchy.agents"
